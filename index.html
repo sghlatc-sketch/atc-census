@@ -50,10 +50,12 @@ input.in:focus,select.in:focus,textarea.in:focus{border-color:var(--g6);box-shad
 .seg button small{display:block;font-weight:400;font-size:11.5px;color:var(--mute)}
 .seg button.on{background:var(--g7);border-color:var(--g7);color:#fff}
 .seg button.on small{color:#d5eadc}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g6);font-weight:700}
 .pill{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:20px;white-space:nowrap}
 .pill.open{background:var(--g1);color:var(--g7)}
 .pill.closed{background:#e9ecea;color:#3d4741}
 .pill.none{background:#fff;color:var(--mute);border:1px dashed #c4ccc7}
+.kv{margin-top:8px;font-size:14px}
 .plist{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .empty{padding:26px 14px;text-align:center;color:var(--mute);font-size:14px}
 .actions{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
@@ -76,6 +78,10 @@ input.in:focus,select.in:focus,textarea.in:focus{border-color:var(--g6);box-shad
 .mbtns{display:flex;gap:10px;margin-top:16px}
 .mbtns .btn{flex:1}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#1d2721;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:40;max-width:90%;text-align:center}
+.sbtns{display:flex;gap:8px;margin-top:10px}
+.sbtns .btn{flex:1}
+.check{display:flex;align-items:center;gap:10px;margin:12px 2px;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--g7)}
 .paper{width:794px;transform-origin:top left;font-family:"Times New Roman",Times,"Noto Serif",serif;color:#000}
 .paper .page{background:#fff;padding:40px 60px 56px;min-height:1123px;position:relative;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.18);font-size:15.5px;line-height:1.45}
 .paper .lh{display:flex;align-items:center;gap:14px}
@@ -102,7 +108,15 @@ input.in:focus,select.in:focus,textarea.in:focus{border-color:var(--g6);box-shad
 .signed{margin:8px 0 0;padding:8px 11px;border-radius:8px;background:var(--g1);color:var(--g9);font-size:13.5px;font-weight:600}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--g1);color:var(--g9);border:1px solid #b9d9c5;border-radius:16px;padding:4px 6px 4px 11px;font-size:13.5px;font-weight:600}
 .chip button{border:0;background:none;color:var(--g9);font-size:17px;line-height:1;padding:0 4px;cursor:pointer}
+.urow{padding:10px 0;border-bottom:1px solid #e8ece9;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.urow:last-child{border-bottom:0}
+.urow>div:first-child{min-width:0;flex:1 1 60%}
+.urow .sbtns{width:100%;margin-top:4px}
+.rights{display:flex;flex-direction:column;gap:6px;width:100%;font-size:14px}
+.rights label{display:flex;gap:8px;align-items:center}
+.rights input{width:19px;height:19px;accent-color:var(--g7)}
 .log{max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+.sbtns{flex-wrap:wrap}
 .paper table.dt{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12.5px}
 .paper .dt th{border:1px solid #000;font-size:11px;letter-spacing:.18em;padding:4px;background:#fff}
 .paper .dt td{border:1px solid #000;padding:5px 7px;vertical-align:top}
@@ -151,8 +165,16 @@ input.in:focus,select.in:focus,textarea.in:focus{border-color:var(--g6);box-shad
 main{max-width:1040px;padding:16px 20px 120px}
 .userbar,.banner{max-width:1040px;padding-left:20px;padding-right:20px}
 .home{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.hero{max-height:320px}
+.narrow{max-width:720px;margin:0 auto}
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+.hero{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:12px;background:#d9cbb4;aspect-ratio:16/9;max-height:360px;width:100%}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .hero-t{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(5,40,22,.88));color:#fff}
+.hero h1{margin:2px 0 2px;font-size:22px;line-height:1.15}
+.hero .hero-t div{font-size:13.5px;opacity:.95}
+.hero .eyebrow{color:#f2d77a}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;min-height:120px}
 .tile:hover{border-color:var(--g6);background:var(--g0)}
@@ -174,6 +196,8 @@ input.in[readonly]{background:#eef1ef;color:#3d4741}
 }
 .banner .off{padding:9px 12px;border-radius:8px;font-size:13px;background:#1d2721;color:#fff;margin-bottom:6px}
 .banner div{background:none;border:0}
+.hero.noimg{aspect-ratio:auto;min-height:130px;background:linear-gradient(135deg,var(--g7),var(--g9))}
+.hero.noimg .hero-t{position:static;background:none;padding:26px 16px 18px}
 @media (min-width:900px) and (max-width:1299px){
 .nav{gap:0;padding:0 4px}
 .nav .ni>button{padding:13px 9px 11px;font-size:13.5px;gap:6px}
@@ -190,6 +214,9 @@ input.in[readonly]{background:#eef1ef;color:#3d4741}
 .stile:active,.stile:hover{border-color:var(--g7);box-shadow:inset 0 0 0 2px var(--g7)}
 label.btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .mbox{max-height:92vh;overflow:auto}
+.stiles .stile.wide{grid-column:1 / -1;min-height:96px;flex-direction:row;gap:14px;text-align:left;justify-content:flex-start;padding:16px 18px}
+.stiles .stile.wide b{display:block}
+.stile.wide .sti{flex-shrink:0}
 #printArea{display:none}
 @media print{
 body.printing>*:not(#printArea){display:none !important}
@@ -211,6 +238,8 @@ body.printing #printArea svg:last-child{break-after:auto;page-break-after:auto}
 .tick.on .box{background:var(--g7);border-color:var(--g7)}
 .tick:disabled{opacity:.6}
 details.card>summary{cursor:pointer}
+.pill.perm{background:var(--g1);color:var(--g7)}
+.pill.ended{background:#fdeaea;color:#8c1d1d}
 .nav .ni.so>button,.nav .ni.so>button svg{color:#8c1d1d}
 @media (min-width:900px){
 .nav .ni.so>button{padding-left:12px;padding-right:12px}
@@ -220,13 +249,16 @@ details.card>summary{cursor:pointer}
 .nav.hidden{display:none!important}
 }
 body{overflow-x:clip}
-#sheet input.in:not([type=email]):not([type=password]):not([type=date]):not([type=time]):not([type=number]),#sheet textarea.in,.chip,.up,table.mini td:first-child{text-transform:uppercase}
+#sheet input.in:not([type=email]):not([type=password]):not([type=date]):not([type=time]):not([type=number]),#sheet textarea.in,.chip,.up,.kv>b,table.mini td:first-child{text-transform:uppercase}
 #sheet input.in::placeholder,#sheet textarea.in::placeholder{text-transform:none}
+.urow b{text-transform:none}
 .banner .demo{padding:9px 12px;border-radius:8px;font-size:13px;background:#c2560c;color:#fff;margin-bottom:6px;border:0;line-height:1.4}
 .banner .demo .lnk{color:#fff;text-decoration:underline;font-size:13px;font-weight:600;padding:0 0 0 4px}
 body.demo .top{border-bottom-color:#e8740c}
 .pill.demo{background:#fdeedd;color:#9a4307;border:1px solid #f3c99f}
 .dan{color:var(--red)}
+label.check.pwshow{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:14px;color:var(--mute);cursor:pointer}
+label.check.pwshow input{width:18px;height:18px;margin:0}
 .manbox{text-align:center}
 .manbox .mpl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .manbox .mpn{font-size:64px;line-height:1.05;font-weight:800;letter-spacing:.02em;margin:4px 0 8px;color:#111;word-break:break-all}
@@ -239,6 +271,7 @@ body.demo .top{border-bottom-color:#e8740c}
 .manbox .mpr span{flex:0 0 96px;color:var(--mute);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .manbox .mpr b{font-size:21px;font-weight:800;color:#111;word-break:break-word}
 .tick.fixed{cursor:default}
+.tlist .sbtns .btn{min-width:130px}
 .stile .tcount{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--red);color:#fff;font-size:13px;line-height:20px;text-align:center;vertical-align:1px}
 @media (prefers-reduced-motion:no-preference){
 #view.vin{animation:vin .2s ease-out}
@@ -290,13 +323,35 @@ body.demo .top{border-bottom-color:#e8740c}
 .bdbtns .btn{background:#0f1a14;color:#fff;border:1px solid #5a6b60}
 .bdbtns .btn.gold{background:#c9a227;border-color:#c9a227;color:#0f1a14;font-weight:700}
 .bdg.one .bdd{justify-content:center}
+.admtiles{max-width:1100px}
+.admg{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--g7);margin:18px 2px 8px}
+.admgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.admt{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:84px;cursor:pointer;font:inherit;color:inherit}
+.admt:hover{box-shadow:inset 0 0 0 2px var(--g7)}
+.admt.red{border-color:#e4b1b1}
+.admt.red .admi{background:#fbeaea;color:#b71c1c}
+.admi{flex:none;width:42px;height:42px;border-radius:10px;background:var(--g0);color:var(--g7);display:flex;align-items:center;justify-content:center}
+.admtx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.admtx b{font-size:15.5px}
+.admtx span{font-size:13.5px;color:var(--mute);line-height:1.35}
+.admc{position:absolute;top:10px;right:10px;background:#c62828;color:#fff;border-radius:12px;min-width:24px;height:22px;padding:0 7px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.admback{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.admback h3{margin:0;font-size:18px}
+.admtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 4px}
+.admver{color:var(--mute);font-weight:600}
+@media (max-width:620px){
+.admgrid{grid-template-columns:1fr 1fr}
+.admt{flex-direction:column;min-height:120px}
+}
 .nbrand,.ngh,.nsp{display:none}
 @media (min-width:900px){
 body.lnav{padding-left:260px}
+body.lnav.lnc{padding-left:76px}
 body.lnav .appbar{position:static}
 body.lnav #top{display:none}
 body.lnav .nav{position:fixed;left:0;top:0;bottom:0;width:260px;display:flex!important;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;padding:0 10px 10px;max-width:none;
     background:var(--g9);border:0;box-shadow:none;overflow-y:auto;overflow-x:hidden;z-index:18;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+body.lnav.lnc .nav{width:76px;padding:0 8px 10px}
 body.lnav .nav .nbrand{display:flex;align-items:center;gap:10px;padding:16px 4px 14px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:8px;color:#fff}
 body.lnav .nbadge{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--g9);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
 body.lnav .nbrt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
@@ -305,8 +360,13 @@ body.lnav .nbrt b{font-size:15px}
 body.lnav .nbrt span{font-size:12.5px;opacity:.85}
 body.lnav .nbtog{margin-left:auto;flex:none;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:17px;cursor:pointer}
 body.lnav .nbtog:hover{background:rgba(255,255,255,.16)}
+body.lnav.lnc .nbrand{flex-direction:column;padding:14px 0 10px}
+body.lnav.lnc .nbrt{display:none}
+body.lnav.lnc .nbtog{margin:0}
 body.lnav .nav .ngh{display:block;padding:14px 10px 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 body.lnav .nav .ngh.nline{padding:0;margin:6px 4px;border-top:1px solid rgba(255,255,255,.14)}
+body.lnav.lnc .nav .ngh{padding:0;margin:8px 6px;border-top:1px solid rgba(255,255,255,.18)}
+body.lnav.lnc .nav .ngh span{display:none}
 body.lnav .nav .nsp{display:block;flex:1 0 8px}
 body.lnav .nav .ni{position:static}
 body.lnav .nav .ni>button{width:100%;padding:9px 10px;font-size:14.5px;font-weight:500;gap:12px;color:#e9f1ec;border:0;border-radius:9px;white-space:normal;line-height:1.25}
@@ -322,6 +382,10 @@ body.lnav .nav .ni>button.on+.sub{display:block}
 body.lnav .nav .sub button{padding:7px 10px 7px 44px;font-size:13.5px;color:#d9e8df}
 body.lnav .nav .sub button.on{color:#fff;font-weight:700}
 body.lnav .nav .sub button:hover{background:rgba(255,255,255,.08)}
+body.lnav.lnc .nav .ni>button{justify-content:center;padding:10px 0;position:relative}
+body.lnav.lnc .nav .ni>button>span{display:none}
+body.lnav.lnc .nav .ni>button .badge{position:absolute;top:4px;right:8px;margin:0;min-width:0;width:10px;height:10px;padding:0;font-size:0;border-radius:50%}
+body.lnav.lnc .nav .sub{display:none!important}
 body.lnav .userbar{position:sticky;top:0;z-index:12;max-width:none;margin:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 28px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute)}
 body.lnav .userbar .ubt{margin:0 auto 0 0;font-size:21px;font-weight:700;color:var(--ink)}
 body.lnav .userbar .ubchip{background:var(--g0);color:var(--g9);font-weight:700;border-radius:20px;padding:5px 14px;white-space:nowrap}
@@ -424,7 +488,7 @@ body.pnav .nav{transition:none}
 @keyframes vdrop{0%{opacity:0;transform:translateY(-60px)}60%{opacity:1;transform:translateY(8px)}100%{transform:none}}
 /* ===== ATC V1.0 (02-12-2026): the few ATC parts, in the CEC design language (CEC classes first, these only where the ATC needs something new) ===== */
 #ask{z-index:32}
-.lnk{background:none;border:0;padding:6px 4px;color:var(--g7);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline}
+.lnk{background:none;border:0;padding:6px 4px;color:var(--g7);font-weight:600;font-size:14px;cursor:pointer}
 .login{max-width:420px;margin:18px auto}
 /* Home: today's counts */
 .today .tnum{font-size:15px;color:var(--mute);margin:2px 0 8px}
@@ -528,6 +592,12 @@ table.pft td.dxc{font-size:7.5pt;line-height:1.55;white-space:nowrap}
 .pbx{display:inline-block;width:2.6mm;height:2.6mm;border:1px solid #000;margin:0 .6mm 0 1.2mm;vertical-align:-.3mm}
 .pform .pfn{font-size:8.5pt;margin-top:2mm}
 
+/* V1.1: accounts as in the CEC */
+.seg.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.g2 button{margin:0}
+.urow .sbtns .btn{white-space:nowrap;flex:1 1 auto}
+.urow>.btn.sm{align-self:flex-start}
+
 </style>
 </head>
 <body>
@@ -580,7 +650,7 @@ var SCHEMA = {
     'Vials', 'Given at', 'Due date', 'Days from due', 'Schedule', 'Reason', 'Warning accepted', 'Given by', 'Entered by',
     'Entered at', 'Source', 'Client ID', 'Status', 'Edited by', 'Edited at', 'Deleted by', 'Deleted at', 'Delete reason', 'App version'],
   Users: ['Login ID', 'Name', 'Designation', 'Role', 'Status', 'Password hash', 'Salt', 'Requested at', 'Approved by', 'Approved at',
-    'Last sign-in', 'Phone'],
+    'Last sign-in', 'Phone', 'Valid until'],
   Settings: ['Key', 'Value', 'Changed by', 'Changed at'],
   Days: ['Census date', 'Status', 'Closed by', 'Closed at', 'Patients at close', 'Reopened by', 'Reopened at'],
   Log: ['Time', 'Login ID', 'Action', 'Record ID', 'Details', 'Device', 'App version']
@@ -592,8 +662,8 @@ var DETAIL_DIAG = ['RTA', 'BURNS', 'SNAKE BITE', 'DOG BITE'];
 var GENDERS = ['MALE', 'FEMALE', 'TRANSGENDER'];
 var RELS = ['S/O', 'D/O', 'W/O'];
 var CATS = ['I', 'II', 'III'];
-var ROLES = ['STAFF', 'INCHARGE', 'ADMIN'];
-var RANK = { STAFF: 1, INCHARGE: 2, ADMIN: 3 };
+var RANK = { VIEW: 0, STAFF: 1, INCHARGE: 2, ADMIN: 3 };          // rights: none, patient entry, editing, admin
+var PROFS = { DOCTOR: 'Doctor', NURSE: 'Nursing staff', STUDENT: 'Student', OTHER: 'Other staff' };
 
 /* Settings the admin can change (Settings tab: one row per key). Empty or missing = the default. */
 var DEFAULTS = {
@@ -676,16 +746,16 @@ var OPEN_ = {
   login: login_
 };
 var ACT_ = {
-  boot: ['STAFF', function (d, me) { return { me: me, home: home_(), set: publicSettings_(), version: ATC_VERSION }; }],
-  home: ['STAFF', function () { return { home: home_() }; }],
+  boot: ['VIEW', function (d, me) { var r = { me: me, home: home_(), set: publicSettings_(), version: ATC_VERSION }; if (me.role === 'ADMIN') r.pending = users_().filter(function (x) { return x['Status'] === 'PENDING'; }).length; return r; }],
+  home: ['VIEW', function () { return { home: home_() }; }],
   saveEntry: ['STAFF', saveEntry_],
   mrSet: ['STAFF', mrSet_],
   findMr: ['STAFF', findMr_],
   patient: ['STAFF', function (d) { return { p: patient_(d.entryId) }; }],
   saveTreatment: ['STAFF', saveTreatment_],
   lists: ['STAFF', lists_],
-  report: ['STAFF', report_],
-  changePw: ['STAFF', changePw_],
+  report: ['VIEW', report_],
+  changePw: ['VIEW', changePw_],
   lineList: ['INCHARGE', lineList_],
   dayEntries: ['INCHARGE', dayEntries_],
   editEntry: ['INCHARGE', editEntry_],
@@ -884,80 +954,119 @@ function users_() {
   return (_USERS = R.rows.map(function (r, i) { var o = obj_(R.t, r); o._row = R.row0 + i; return o; }).filter(function (o) { return o['Login ID']; }));
 }
 function userById_(id) { id = String(id || '').trim().toLowerCase(); return users_().filter(function (u) { return u['Login ID'].toLowerCase() === id; })[0] || null; }
-function userPublic_(u) { return { id: u['Login ID'], name: u['Name'], desig: u['Designation'], role: u['Role'], status: u['Status'], phone: u['Phone'], requested: u['Requested at'], last: u['Last sign-in'] }; }
+/* As in the CEC: a profession (Doctor, Nursing staff, Student, Other staff) and, apart from it, the rights the admin ticks:
+   Patient entry, Editing (day register, line list), Admin. The Role column keeps the rights as one word: VIEW, STAFF, INCHARGE or ADMIN. */
+function profL_(p) { return PROFS[p] || (p ? String(p).charAt(0) + String(p).slice(1).toLowerCase() : 'Staff'); }
+function level_(enter, edit, admin) { return admin ? 'ADMIN' : edit ? 'INCHARGE' : enter ? 'STAFF' : 'VIEW'; }
+function rightsText_(role) { return { ADMIN: 'Full admin rights', INCHARGE: 'Patient entry and editing', STAFF: 'Patient entry only', VIEW: 'No rights yet' }[role] || 'No rights yet'; }
+function plus3m_(day) { var m = /^(\d\d)-(\d\d)-(\d{4})$/.exec(day), x = new Date(Date.UTC(+m[3], +m[2] - 1 + 3, +m[1])); return p2_(x.getUTCDate()) + '-' + p2_(x.getUTCMonth() + 1) + '-' + x.getUTCFullYear(); }
+function validUntil_(u) { return String(u['Valid until'] || '').trim(); }   // empty or PERMANENT: no end
+function ended_(u) { var v = validUntil_(u), n = dn_(v); return !isNaN(n) && n < dn_(dstr_(now_())); }
+function meOf_(u) { return { id: u['Login ID'], name: u['Name'], role: u['Role'], prof: u['Designation'], profL: profL_(u['Designation']), rights: rightsText_(u['Role']) }; }
+function userPublic_(u) {
+  var v = validUntil_(u);
+  return { id: u['Login ID'], name: u['Name'], prof: u['Designation'], profL: profL_(u['Designation']), role: u['Role'], rights: rightsText_(u['Role']), status: u['Status'],
+    phone: u['Phone'], requested: u['Requested at'], last: u['Last sign-in'], validUntil: isNaN(dn_(v)) ? '' : v, permanent: isNaN(dn_(v)), ended: ended_(u) };
+}
 function auth_(tok) {
   var p = String(tok || '').split('~');
   if (p.length !== 3 || !(+p[1] > now_().getTime())) return null;
   var u = userById_(p[0]);
-  if (!u || u['Status'] !== 'ACTIVE' || RANK[u['Role']] == null) return null;
+  if (!u || u['Status'] !== 'ACTIVE' || RANK[u['Role']] == null || ended_(u)) return null;
   if (sig_(p[0] + '~' + p[1] + '~' + u['Salt']) !== p[2]) return null;
-  return { id: u['Login ID'], name: u['Name'], role: u['Role'], desig: u['Designation'] };
+  return meOf_(u);
+}
+function pwRule_(pw) {
+  if (pw.length < 8) uerr_('Password must be at least 8 characters.');
+  if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) uerr_('Password must have both letters and numbers.');
 }
 function register_(d, req) {
-  var id = String(d.id || '').trim().toLowerCase(), name = caps_(d.name, 60), pw = String(d.pw || '');
-  if (!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(id)) uerr_('Login ID: 3 to 20 letters or digits (no spaces).');
-  if (!name) uerr_('Name needed.');
-  if (pw.length < 6) uerr_('Password: at least 6 characters.');
+  var id = String(d.id || '').trim().toLowerCase(), name = String(d.name == null ? '' : d.name).replace(/\s+/g, ' ').trim().slice(0, 60), pw = String(d.pw || ''), prof = caps_(d.prof);
+  if (!name) uerr_('Enter your full name.');
+  if (!PROFS[prof]) uerr_('Choose your profession.');
+  if (!/^[a-z0-9._-]{3,40}$/.test(id)) uerr_('Login ID: 3 to 40 letters or numbers, no spaces.');
+  pwRule_(pw);
+  var c = CacheService.getScriptCache(), nreg = +(c.get('regs') || 0);
+  if (nreg >= 15) uerr_('Too many account requests right now. Please try again in 10 minutes.');
+  c.put('regs', String(nreg + 1), 600);
   return withLock_(function () {
     _USERS = null;
-    if (userById_(id)) uerr_('This login ID is taken. Choose another.');
-    var first = users_().length === 0, salt = Utilities.getUuid().replace(/-/g, ''), when = stamp_(now_());
-    append_('Users', { 'Login ID': id, 'Name': name, 'Designation': caps_(d.desig, 40), 'Role': first ? 'ADMIN' : 'STAFF',
+    if (userById_(id)) uerr_('This login ID is already taken. Choose another.');
+    var all = users_();
+    if (all.filter(function (u) { return u['Status'] === 'PENDING'; }).length >= 40) uerr_('Too many requests are waiting. Ask the admin to approve or reject them first.');
+    var first = all.length === 0, salt = Utilities.getUuid().replace(/-/g, ''), when = stamp_(now_());
+    append_('Users', { 'Login ID': id, 'Name': name, 'Designation': prof, 'Role': first ? 'ADMIN' : 'VIEW',
       'Status': first ? 'ACTIVE' : 'PENDING', 'Password hash': hash_(pw, salt), 'Salt': salt, 'Requested at': when,
-      'Approved by': first ? 'FIRST ADMIN' : '', 'Approved at': first ? when : '', 'Phone': phoneFmt_(d.phone, true) });
-    log_({ id: id }, 'REGISTER', id, first ? 'first user: admin' : 'waiting for approval', req);
+      'Approved by': first ? 'FIRST ADMIN' : '', 'Approved at': first ? when : '', 'Phone': phoneFmt_(d.phone, true), 'Valid until': first ? 'PERMANENT' : '' });
+    log_({ id: id }, 'ACCOUNT REQUEST', id, first ? 'first user: admin' : profL_(prof) + ', waiting for approval', req);
     return { first: first };
   });
 }
 function login_(d, req) {
   var id = String(d.id || '').trim().toLowerCase(), cache = CacheService.getScriptCache(), key = 'fail_' + id;
   var fails = +(cache.get(key) || 0);
-  if (fails >= 5) uerr_('Too many tries. Wait 10 minutes.');
+  if (fails >= 5) uerr_('Too many wrong passwords. This login ID is locked for 10 minutes. Tick Show password to see what you type.');
   var u = userById_(id);
   if (!u || hash_(String(d.pw || ''), u['Salt']) !== u['Password hash']) {
-    cache.put(key, String(fails + 1), 600);
+    fails++; cache.put(key, String(fails), 600);
     log_({ id: id }, 'SIGN-IN FAILED', id, '', req);
-    uerr_('Login ID or password is wrong.');
+    uerr_(fails >= 5 ? 'Too many wrong passwords. This login ID is locked for 10 minutes. Tick Show password to see what you type.'
+      : 'Wrong login ID or password.' + (fails >= 3 ? ' ' + (5 - fails) + ' tr' + (5 - fails === 1 ? 'y' : 'ies') + ' left before a 10-minute lock.' : ''));
   }
-  if (u['Status'] === 'PENDING') uerr_('Your ID is waiting for the admin to approve it.');
-  if (u['Status'] !== 'ACTIVE') uerr_('This ID is blocked. Ask the admin.');
+  if (u['Status'] === 'PENDING') uerr_('Your account is waiting for approval by the admin.');
+  if (u['Status'] !== 'ACTIVE') uerr_('Your account is not active. Contact the admin.');
+  if (RANK[u['Role']] == null) uerr_('Your account has no rights yet. Contact the admin.');
+  if (ended_(u)) uerr_('Your account period ended on ' + validUntil_(u) + '. Ask the admin to extend it.');
   cache.remove(key);
   setCells_('Users', u._row, { 'Last sign-in': stamp_(now_()) });
   log_({ id: u['Login ID'] }, 'SIGN-IN', u['Login ID'], '', req);
-  var me = { id: u['Login ID'], name: u['Name'], role: u['Role'], desig: u['Designation'] };
-  return { token: token_({ id: u['Login ID'], salt: u['Salt'] }), me: me, home: home_(), set: publicSettings_(), version: ATC_VERSION };
+  var r = { token: token_({ id: u['Login ID'], salt: u['Salt'] }), me: meOf_(u), home: home_(), set: publicSettings_(), version: ATC_VERSION };
+  if (u['Role'] === 'ADMIN') r.pending = users_().filter(function (x) { return x['Status'] === 'PENDING'; }).length;
+  return r;
 }
 function changePw_(d, me, req) {
   var u = userById_(me.id), pw = String(d.pw || '');
   if (hash_(String(d.old || ''), u['Salt']) !== u['Password hash']) uerr_('The present password is wrong.');
-  if (pw.length < 6) uerr_('New password: at least 6 characters.');
+  pwRule_(pw);
   var salt = Utilities.getUuid().replace(/-/g, '');
   setCells_('Users', u._row, { 'Password hash': hash_(pw, salt), 'Salt': salt });
   log_(me, 'PASSWORD', me.id, 'changed', req);
   return { token: token_({ id: me.id, salt: salt }) };
 }
+/* The admin: approve (with the rights ticked) or reject a request; change profession, rights, account and password; extend 3 months; permanent; remove the ID.
+   Nothing is deleted: a removed ID stays in the Users tab as REMOVED, and everything the person entered stays. */
 function userSet_(d, me, req) {
   return withLock_(function () {
     _USERS = null;
     var u = userById_(d.id); if (!u) uerr_('No such user.');
-    var ch = {}, notes = [], temp = '';
-    if (d.role != null && d.role !== u['Role']) { if (ROLES.indexOf(d.role) < 0) uerr_('Unknown role.'); ch['Role'] = d.role; notes.push('role ' + u['Role'] + ' -> ' + d.role); }
-    if (d.status != null && d.status !== u['Status']) {
-      if (['ACTIVE', 'BLOCKED'].indexOf(d.status) < 0) uerr_('Unknown status.');
-      ch['Status'] = d.status; notes.push('status ' + u['Status'] + ' -> ' + d.status);
-      if (d.status === 'ACTIVE' && u['Status'] === 'PENDING') { ch['Approved by'] = me.id; ch['Approved at'] = stamp_(now_()); }
+    var ch = {}, notes = [], today = dstr_(now_()), was = u['Role'];
+    var rights = function () { var r = level_(!!d.enter, !!d.edit, !!d.admin); if (r !== u['Role']) { ch['Role'] = r; notes.push('rights: ' + rightsText_(u['Role']) + ' -> ' + rightsText_(r)); } };
+    if (d.approve) {
+      if (u['Status'] !== 'PENDING') uerr_('This request is no longer waiting.');
+      rights(); ch['Status'] = 'ACTIVE'; ch['Approved by'] = me.id; ch['Approved at'] = stamp_(now_());
+      ch['Valid until'] = (ch['Role'] || u['Role']) === 'ADMIN' ? 'PERMANENT' : plus3m_(today); notes.push('approved');
+    } else if (d.reject) {
+      if (u['Status'] !== 'PENDING') uerr_('This request is no longer waiting.');
+      ch['Status'] = 'REJECTED'; notes.push('request rejected');
+    } else if (d.extend) {
+      var v = validUntil_(u), base = !isNaN(dn_(v)) && dn_(v) > dn_(today) ? v : today;
+      ch['Valid until'] = plus3m_(base); notes.push('extended to ' + ch['Valid until']);
+    } else if (d.permanent != null) {
+      ch['Valid until'] = d.permanent ? 'PERMANENT' : plus3m_(today); notes.push(d.permanent ? 'made permanent' : 'not permanent (until ' + ch['Valid until'] + ')');
+    } else if (d.remove) {
+      if (u['Login ID'] === me.id) uerr_('You cannot remove your own ID.');
+      ch['Status'] = 'REMOVED'; notes.push('ID removed');
+    } else {
+      if (d.prof != null) { var pf = caps_(d.prof); if (!PROFS[pf]) uerr_('Choose the profession.'); if (pf !== u['Designation']) { ch['Designation'] = pf; notes.push('profession ' + profL_(u['Designation']) + ' -> ' + profL_(pf)); } }
+      if (d.enter != null || d.edit != null || d.admin != null) rights();
+      if (d.status != null && d.status !== u['Status']) { if (['ACTIVE', 'BLOCKED'].indexOf(d.status) < 0) uerr_('Unknown account state.'); ch['Status'] = d.status; notes.push(d.status === 'ACTIVE' ? 'account active' : 'account disabled'); }
+      if (d.password) { pwRule_(String(d.password)); var salt = Utilities.getUuid().replace(/-/g, ''); ch['Salt'] = salt; ch['Password hash'] = hash_(String(d.password), salt); notes.push('new password (signed out everywhere)'); }
     }
     var admins = users_().filter(function (x) { return x['Role'] === 'ADMIN' && x['Status'] === 'ACTIVE'; });
-    if (u['Role'] === 'ADMIN' && u['Status'] === 'ACTIVE' && admins.length === 1 && ((ch['Role'] && ch['Role'] !== 'ADMIN') || ch['Status'] === 'BLOCKED')) uerr_('This is the only admin. Make another admin first.');
-    if (d.resetPw) {
-      temp = String(100000 + Math.floor(Math.random() * 900000));
-      var salt = Utilities.getUuid().replace(/-/g, ''); ch['Salt'] = salt; ch['Password hash'] = hash_(temp, salt); notes.push('password reset');
-    }
-    if (!notes.length) return { users: users_().map(userPublic_) };
-    setCells_('Users', u._row, ch);
-    log_(me, 'USER', u['Login ID'], notes.join('; '), req);
+    if (was === 'ADMIN' && u['Status'] === 'ACTIVE' && admins.length === 1 && ((ch['Role'] && ch['Role'] !== 'ADMIN') || ch['Status'] === 'BLOCKED' || ch['Status'] === 'REMOVED')) uerr_('This is the only admin. Make another admin first.');
+    if (notes.length) { setCells_('Users', u._row, ch); log_(me, 'USER', u['Login ID'], notes.join('; '), req); }
     _USERS = null;
-    return { users: users_().map(userPublic_), temp: temp };
+    return { users: users_().map(userPublic_) };
   });
 }
 
@@ -1047,7 +1156,7 @@ function saveEntry_(d, me, req) {
     }
     var t0 = now_(), when = t0, census, shift, source = 'APP', sheetNo = '', note = '';
     if (d.paper) {
-      if (RANK[me.role] < RANK.INCHARGE) uerr_('Down-time entry is for the in-charge.');
+      if (RANK[me.role] < RANK.STAFF) uerr_('Down-time forms need patient entry rights.');
       var pd = dnorm_(d.paper.date), pt = String(d.paper.time || '').trim();
       if (isNaN(dn_(pd))) uerr_('Paper date needed.');
       if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(pt)) uerr_('Paper time needed (HH:MM).');
@@ -1749,8 +1858,9 @@ window.ATC_REPORT = (function () {
    It never talks to the real census. Practice patients are made up. */
 window.ATC_DEMO = (function () {
   'use strict';
-  var KEY = 'atc_demo_db', W = null, DB = null;
-  var PW = 'demo123';
+  var KEY = 'atc_demo_db2', W = null, DB = null;                 // V1.1: new practice data (accounts as in the CEC)
+  try { localStorage.removeItem('atc_demo_db'); } catch (e) { }
+  var PW = 'demo1234';
 
   /* ---------- SHA-256 and HMAC (the phone's own, for Utilities) ---------- */
   var K = [], HH = [];
@@ -1852,7 +1962,7 @@ window.ATC_DEMO = (function () {
     if (p.getUTCHours() < 8) today -= 864e5;                       // the census day starts at 08:00
     var start = today - 8 * 864e5 + 8 * 3600e3;
     w.setNow(start - 3600e3);
-    w.api({ a: 'register', d: { id: 'demo', name: 'Demo user', desig: 'Practice', pw: PW } });
+    w.api({ a: 'register', d: { id: 'demo', name: 'Demo user', prof: 'DOCTOR', pw: PW } });
     var tok = w.api({ a: 'login', d: { id: 'demo', pw: PW } }).token, n = 0;
     var call = function (a, d, at) { w.setNow(at); return w.api({ a: a, d: d, t: tok, c: 'demo-seed-' + (++n), v: '1.0', dev: 'DEMO' }); };
     call('mrSet', { value: '70001' }, start - 1800e3);
@@ -1892,6 +2002,11 @@ window.ATC_DEMO = (function () {
       }
     });
     for (var c = 7; c >= 2; c--) call('dayClose', { date: new Date(today - c * 864e5 + 5 * 3600e3).toISOString().slice(0, 10).split('-').reverse().join('-') }, now);
+    /* practice accounts, so Admin › Account requests and Users can be tried (none of them can sign in: no one knows their passwords) */
+    var reg = function (id, name, prof) { w.setNow(now - 3 * 864e5); w.api({ a: 'register', d: { id: id, name: name, prof: prof, pw: 'x' + Math.random().toString(36).slice(2) + '9' } }); };
+    reg('rubina.staff', 'Rubina Akhtar', 'NURSE'); reg('hamza.mo', 'Dr Hamza Ali', 'DOCTOR'); reg('sana.ahmed', 'Dr Sana Ahmed', 'DOCTOR'); reg('ali.student', 'Ali Raza', 'STUDENT');
+    call('userSet', { id: 'rubina.staff', approve: true, enter: true }, now - 2 * 864e5);
+    call('userSet', { id: 'hamza.mo', approve: true, enter: true, edit: true }, now - 2 * 864e5);
     w.setNow(0);
   }
 
@@ -1918,20 +2033,20 @@ window.ATC_DEMO = (function () {
    One door to the server: call(). It starts the busy screen at once for EVERY server call (no list of buttons). */
 (function () {
   'use strict';
-  var VER = '1.0';
+  var VER = '1.1';
   var NEWS = [
-    ['Register a patient', 'one page: name, age, gender, one tap for the diagnosis, then Save'],
-    ['Details window', 'RTA, Burns, Snake bite and Dog bite are recorded fully'],
-    ['Treatment tiles', 'Tetanus, ARV & RIG and Antivenom by MR No.'],
-    ['Reports', 'daily, monthly and annual census: print, PDF or WhatsApp image']
+    ['Request an account', 'doctors, nursing staff and students ask for an ID; the admin approves'],
+    ['Rights as in the CEC', 'the admin ticks Patient entry and Editing; each account lasts 3 months, extend or make permanent'],
+    ['Show password', 'a tick under every password box'],
+    ['Admin tiles', 'account requests, users, number board and settings, each on its own page']
   ];
   var DIAG = ['RTA', 'RTI', 'AWD', 'AGE', 'BURNS', 'SNAKE BITE', 'DOG BITE', 'MISC'];
   var DXL = { RTA: 'RTA', RTI: 'RTI', AWD: 'AWD', AGE: 'AGE', BURNS: 'Burns', 'SNAKE BITE': 'Snake bite', 'DOG BITE': 'Dog bite', MISC: 'Misc' };
   var DETAIL = ['RTA', 'BURNS', 'SNAKE BITE', 'DOG BITE'];
   var GEN = [['MALE', 'Male'], ['FEMALE', 'Female'], ['TRANSGENDER', 'Transgender']];
   var GENS = { MALE: 'M', FEMALE: 'F', TRANSGENDER: 'TG' };
-  var ROLE_L = { STAFF: 'Staff', INCHARGE: 'In-charge', ADMIN: 'Admin' };
-  var RANK = { STAFF: 1, INCHARGE: 2, ADMIN: 3 };
+  var RANK = { VIEW: 0, STAFF: 1, INCHARGE: 2, ADMIN: 3 };          // rights, as in the CEC: none, patient entry, editing, admin
+  var PROFS = [['DOCTOR', 'Doctor'], ['NURSE', 'Nursing staff'], ['STUDENT', 'Student'], ['OTHER', 'Other staff']];
   var API = String(window.ATC_API || '').trim();
 
   var S = { me: null, tok: '', view: 'boot', home: null, set: null, off: 0, f: null, tp: null, tl: null, tab: {}, rep: null, menuOpen: false };
@@ -2075,7 +2190,7 @@ window.ATC_DEMO = (function () {
   }
   function setHome(hm) { S.home = hm; S.off = hm.now ? hm.now - Date.now() : S.off; store('atc_home', JSON.stringify(hm)); }
   function signedOut() {
-    S.tok = ''; S.me = null; store('atc_tok', null); store('atc_me', null);
+    S.tok = ''; S.me = null; S.adm = null; S.admSec = null; S.pending = 0; S.reg = null; store('atc_tok', null); store('atc_me', null);
     if (S.demo) { S.demo = false; store('atc_demo', null); store('atc_home', null); S.home = null; S.adm = null; S.dayr = null; S.liner = null; S.rep = null; S.repImgs = null; }
     closeLayers(); go('login');
   }
@@ -2112,14 +2227,15 @@ window.ATC_DEMO = (function () {
   /* ---------- navigation ---------- */
   var VIEWS = {
     home: ['Home', 'home'], triage: ['Register a patient', 'reg'], tet: ['Tetanus', 'tet'], arv: ['ARV & RIG', 'arv'], av: ['Antivenom', 'av'],
-    reports: ['Reports', 'census'], day: ['Day register', 'day'], line: ['Line list', 'lists'], paper: ['Down-time entry', 'dt'], admin: ['Admin', 'admin'], account: ['Account', 'acct']
+    reports: ['Reports', 'census'], day: ['Day register', 'day'], line: ['Line list', 'lists'], paper: ['Down-time forms', 'dt'], admin: ['Admin', 'admin'], account: ['Account', 'acct']
   };
-  var NEED = { day: 'INCHARGE', line: 'INCHARGE', paper: 'INCHARGE', admin: 'ADMIN' };
+  var NEED = { triage: 'STAFF', tet: 'STAFF', arv: 'STAFF', av: 'STAFF', paper: 'STAFF', day: 'INCHARGE', line: 'INCHARGE', admin: 'ADMIN' };
   function go(v, nohist) {
     if (NEED[v] && !can(NEED[v])) v = 'home';
     var prev = S.view; S.view = v; menu(false);
     if (v === 'triage' || v === 'paper') { if (!S.f || S.f.paper !== (v === 'paper')) S.f = newForm(v === 'paper'); }
     if (v === 'tet' || v === 'arv' || v === 'av') { S.tp = null; S.tf = {}; if (prev !== v) S.tl = null; loadList(); }
+    if (v === 'admin') { S.admSec = null; S.adm = null; admLoad(); }   // the busy animation starts on the tap, as in the CEC
     if (!nohist && v !== 'login' && v !== 'boot') try { history.pushState({ v: v }, ''); } catch (e) { }
     render(); window.scrollTo(0, 0);
     if (prev !== v && !(v === 'home' && (prev === 'triage' || prev === 'paper')) && v !== 'triage' && v !== 'paper') {
@@ -2134,6 +2250,7 @@ window.ATC_DEMO = (function () {
     if (m && m._close) { m._close(null); try { history.pushState({ v: S.view }, ''); } catch (e) { } return; }
     if (mm && mm._close) { mm._close(null); try { history.pushState({ v: S.view }, ''); } catch (e) { } return; }
     if (S.menuOpen) { menu(false); return; }
+    if (S.view === 'admin' && S.admSec) { S.admSec = null; render(); window.scrollTo(0, 0); try { history.pushState({ v: S.view }, ''); } catch (e) { } return; }
     if (S.tp && (S.view === 'tet' || S.view === 'arv' || S.view === 'av')) { S.tp = null; S.tf = {}; render(); loadList(); try { history.pushState({ v: S.view }, ''); } catch (e) { } return; }
     if (S.me && S.view !== 'home') go('home', true);
   });
@@ -2146,21 +2263,33 @@ window.ATC_DEMO = (function () {
 
   /* ---------- header, menu drawer, user bar ---------- */
   function navItems() {
-    var hm = S.home || {}, a = [{ v: 'home', g: 0 }, { v: 'triage', g: 1 }, { v: 'tet', g: 1, badge: hm.tetPending }, { v: 'arv', g: 1, badge: hm.arvWaiting, blink: true }, { v: 'av', g: 1, badge: hm.avPending, blink: true },
-      { v: 'reports', g: 2 }];
-    if (can('INCHARGE')) a.push({ v: 'day', g: 2 }, { v: 'line', g: 2 }, { v: 'paper', g: 2 });
-    if (can('ADMIN')) a.push({ v: 'admin', g: 3 });
+    var hm = S.home || {}, a = [{ v: 'home', g: 0 }];
+    if (can('STAFF')) a.push({ v: 'triage', g: 1 }, { v: 'tet', g: 1, badge: hm.tetPending }, { v: 'arv', g: 1, badge: hm.arvWaiting, blink: true }, { v: 'av', g: 1, badge: hm.avPending, blink: true });
+    a.push({ v: 'reports', g: 2 });
+    if (can('INCHARGE')) a.push({ v: 'day', g: 2 }, { v: 'line', g: 2 });
+    if (can('STAFF')) a.push({ v: 'paper', g: 2 });
+    if (can('ADMIN')) a.push({ v: 'admin', g: 9, badge: S.pending, blink: false });
     a.push({ v: 'account', g: 9 }, { v: 'signout', g: 9, l: 'Sign out', act: 'sign-out', cls: 'so', i: 'signout' });
     return a;
   }
-  var NGH = { 1: 'Clinical', 2: 'Records', 3: 'Admin' };
+  var NGH = { 1: 'Clinical', 2: 'Registers' };
+  /* As in the CEC: on a computer the menu stays on the left (« makes it a rail of icons); on a phone it opens from the right. Only when signed in. */
+  function lnavWide() { try { return window.matchMedia('(min-width:900px)').matches; } catch (e) { return false; } }
+  function lnavOn() { return !!S.me && lnavWide(); }
+  function lnavPaint() {
+    var on = lnavOn(), c = on && store('atc_lnav_c') === '1';
+    document.body.classList.toggle('lnav', on); document.body.classList.toggle('lnc', c); document.body.classList.toggle('pnav', !!S.me && !on);
+  }
+  window.addEventListener('resize', function () { var w = lnavWide(); if (S.lnW !== undefined && S.lnW !== w && S.me) { lnavPaint(); chrome(); } S.lnW = w; });
+  function dayL(d) { return d ? d.charAt(0) + d.slice(1).toLowerCase() : ''; }
   function navHtml() {
     var out = '<div class="nbrand"><span class="nbadge">ATC</span><span class="nbrt"><small>Government of Sindh</small><b>SGH Liaquatabad</b><span>Advanced Trauma Centre</span></span>' +
-      '<button type="button" class="nbtog" data-act="menu-close" aria-label="Close the menu">&times;</button></div>', lastG = -1;
+      (lnavOn() ? '<button type="button" class="nbtog" data-act="nav-rail" aria-label="Make the menu narrow or wide">' + (store('atc_lnav_c') === '1' ? '&raquo;' : '&laquo;') + '</button>'
+        : '<button type="button" class="nbtog" data-act="menu-close" aria-label="Close the menu">&times;</button>') + '</div>', lastG = -1;
     navItems().forEach(function (x) {
       if (x.g !== lastG) { out += x.g === 9 ? '<div class="nsp"></div><div class="ngh nline"></div>' : x.g ? '<div class="ngh"><span>' + h(NGH[x.g]) + '</span></div>' : ''; lastG = x.g; }
       var on = S.view === x.v, l = x.l || VIEWS[x.v][0], ic = IC[x.i || VIEWS[x.v][1]];
-      out += '<div class="ni' + (x.cls ? ' ' + x.cls : '') + '"><button type="button" data-act="' + (x.act || 'go') + '" data-v="' + x.v + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + SV(ic) + '<span>' + h(l) + '</span>' +
+      out += '<div class="ni' + (x.cls ? ' ' + x.cls : '') + '"><button type="button" data-act="' + (x.act || 'go') + '" data-v="' + x.v + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' title="' + h(l) + '">' + SV(ic) + '<span>' + h(l) + '</span>' +
         (x.badge ? '<span class="badge' + (x.blink ? ' blink' : '') + '">' + x.badge + '</span>' : '') + '</button></div>';
     });
     return out;
@@ -2173,11 +2302,15 @@ window.ATC_DEMO = (function () {
     document.body.classList.toggle('demo', !!(on && S.demo));
     $('banner').classList.toggle('hidden', !(on && S.demo));
     $('banner').innerHTML = on && S.demo ? '<div class="demo"><b>DEMO</b> &middot; practice patients only <button type="button" class="lnk" data-act="sign-out">Leave</button></div>' : '';
+    lnavPaint();
     if (!on) { menu(false); return; }
     $('nav').innerHTML = navHtml();
-    var hm = S.home || {}, q = qGet().length;
-    $('userbar').innerHTML = '<span class="ubt">' + h((VIEWS[S.view] || ['ATC Census'])[0]) + '</span><span class="ubwho">Signed in as <b>' + h(S.me.name) + '</b> &middot; ' + h(ROLE_L[S.me.role] || S.me.role) + '</span>' +
-      (hm.census ? '<span class="ubchip">' + h(hm.census) + '</span>' : '') + (q && !S.demo ? '<span class="ubq">' + q + ' waiting</span>' : '');
+    var hm = S.home || {}, q = qGet().length, wq = q && !S.demo ? ' <span class="ubq">' + q + ' waiting</span>' : '';
+    if (lnavOn()) {                                              // the thin strip on top of the website: page, census day and shift, who
+      var sh = shiftNow(), chip = hm.census ? dayL(hm.day) + ' ' + hm.census + (sh ? ' &middot; ' + h(sh) + ' shift' : '') : '';
+      $('userbar').innerHTML = '<h2 class="ubt">' + h((VIEWS[S.view] || ['ATC Census'])[0]) + '</h2>' + (chip ? '<span class="ubchip">' + chip + '</span>' : '') +
+        '<span class="ubwho">Signed in as <b>' + h(S.me.name) + '</b>' + wq + '</span>';
+    } else $('userbar').innerHTML = '<span>Signed in as <b>' + h(S.me.name) + '</b> &middot; ' + h(S.me.profL || '') + (S.me.role === 'ADMIN' ? ' &middot; Admin' : '') + wq + '</span>';
     $('menuBtn').classList.toggle('alert', !!(hm.arvWaiting || hm.avPending));
   }
 
@@ -2225,15 +2358,61 @@ window.ATC_DEMO = (function () {
       (o.max ? ' maxlength="' + o.max + '"' : '') + (o.enter ? ' enterkeyhint="' + o.enter + '"' : '') + ' autocomplete="off" autocapitalize="' + (o.fmt === 'caps' ? 'characters' : 'off') + '" spellcheck="false">';
   }
 
-  /* ---------- sign in / ask for an ID ---------- */
+  /* ---------- sign in / request an account (as in the CEC) ---------- */
+  function heroHtml() {
+    return '<section class="hero noimg"><div class="hero-t"><div class="eyebrow">Government of Sindh</div><h1>Advanced Trauma Centre</h1><div>Sindh Government Hospital Liaquatabad, Karachi</div></div></section>';
+  }
   function vLogin() {
-    return '<div class="card login"><div class="ct">Sign in</div>' + field('lid', 'Login ID', store('atc_lastid') || '', { enter: 'next' }) +
+    return '<div class="narrow">' + heroHtml() + '<section class="card"><div class="ct">Sign in</div><p class="muted small" style="margin:0">Use the login ID and password approved by the admin.</p>' +
+      '<label class="lb" for="lid">Login ID</label><input class="in" id="lid" autocapitalize="none" autocomplete="username" value="' + h(store('atc_lastid') || '') + '" enterkeyhint="next">' +
       '<label class="lb" for="lpw">Password</label><input class="in" id="lpw" type="password" autocomplete="current-password" enterkeyhint="go">' +
       '<button type="button" class="btn pri block" data-act="do-login">Sign in</button>' +
-      '<p class="center small"><button type="button" class="lnk" data-act="go" data-v="register">New staff? Ask for a login ID</button></p></div>' +
-      '<div class="card login democ"><div class="ct">Demo</div><p class="small muted">Practice patients. Never the real census.</p>' +
-      '<button type="button" class="btn block" data-act="demo">Try the demo</button></div>';
+      '<div class="center"><button type="button" class="lnk" data-act="auth-forgot">Forgot password?</button></div></section>' +
+      '<section class="card"><div class="ct">New staff member?</div><p class="muted small" style="margin:0 0 4px">Doctors, nursing staff and students can request an account here.</p>' +
+      '<button type="button" class="btn block" data-act="go" data-v="register">Request an account</button></section>' +
+      '<section class="card"><div class="ct">Demo</div><p class="muted small" style="margin:0 0 4px">Practice patients. Never the real census.</p>' +
+      '<button type="button" class="btn block" data-act="demo">Try the demo</button></section></div>';
   }
+  function vRegister() {
+    var r = S.reg || {};
+    return '<div class="narrow"><section class="card"><div class="ct">Request an account</div><p class="muted small" style="margin:0">After you send the request, the admin approves your account and sets your rights. You can sign in only after approval.' +
+      (S.firstAdmin ? ' <b>No accounts yet: the first account becomes the admin.</b>' : '') + '</p>' +
+      '<label class="lb" for="rname">Full name</label><input class="in" id="rname" autocapitalize="words" placeholder="e.g. Dr. Sana Ahmed" value="' + h(r.name || '') + '">' +
+      '<label class="lb">Profession</label><div class="seg g2" id="rRole">' + PROFS.map(function (x) {
+        return '<button type="button" data-act="r-role" data-v="' + x[0] + '" class="' + (r.prof === x[0] ? 'on' : '') + '">' + x[1] + '</button>';
+      }).join('') + '</div>' +
+      '<label class="lb" for="rid">Choose a login ID</label><input class="in" id="rid" autocapitalize="none" autocomplete="username" placeholder="e.g. sana.ahmed" value="' + h(r.id || '') + '">' +
+      '<label class="lb" for="rpw">Password <span class="muted">(at least 8 characters, letters and numbers)</span></label><input class="in" id="rpw" type="password" autocomplete="new-password">' +
+      '<label class="lb" for="rpw2">Repeat password</label><input class="in" id="rpw2" type="password" autocomplete="new-password">' +
+      '<button type="button" class="btn pri block" data-act="do-register">Send request</button>' +
+      '<button type="button" class="btn block" data-act="go" data-v="login">Back to sign in</button></section></div>';
+  }
+  function pwProblem(pw) {
+    if (pw.length < 8) return 'Password must be at least 8 characters';
+    if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) return 'Password must have both letters and numbers';
+    return '';
+  }
+  /* As in the CEC: a Show password tick under every password box (fewer typing mistakes, fewer locked IDs), remembered on this device */
+  function pwTicks() {
+    var on = store('atc_showpw') === '1', boxes = [];
+    Array.prototype.forEach.call(document.querySelectorAll('input[type=password], input[data-pw]'), function (inp) {
+      if (!inp.hasAttribute('data-pw')) { inp.setAttribute('data-pw', '1'); inp.type = on ? 'text' : 'password'; inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('spellcheck', 'false'); }
+      var box = inp.closest('.mbox, .card, section, #sheet') || inp.parentNode;
+      if (boxes.indexOf(box) < 0) boxes.push(box);
+    });
+    boxes.forEach(function (box) {
+      if (box.querySelector('.pwshow')) return;
+      var ins = box.querySelectorAll('input[data-pw]'), last = ins[ins.length - 1];
+      if (!last) return;
+      var lab = document.createElement('label'); lab.className = 'check pwshow';
+      lab.innerHTML = '<input type="checkbox" data-act="pw-show"' + (on ? ' checked' : '') + '> Show password';
+      last.parentNode.insertBefore(lab, last.nextSibling);
+    });
+  }
+  (function () {
+    var due = false;
+    try { new MutationObserver(function () { if (due) return; due = true; requestAnimationFrame(function () { due = false; pwTicks(); }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { }
+  })();
   function startDemo() {
     if (!window.ATC_DEMO) return toast('The demo is not in this version.');
     S.demo = true; store('atc_demo', '1');
@@ -2245,14 +2424,7 @@ window.ATC_DEMO = (function () {
       signedIn(r); go('home');
     }, 30);
   }
-  function vRegister() {
-    return '<div class="card"><div class="ct">Ask for a login ID</div><p class="muted small">The admin approves it first.' + (S.firstAdmin ? ' <b>No IDs yet: the first ID becomes the admin.</b>' : '') + '</p>' +
-      field('rid', 'Login ID (no spaces)', '', { req: 1, max: 20 }) + field('rname', 'Your name', '', { req: 1, fmt: 'caps', max: 60 }) + field('rdesig', 'Designation', '', { fmt: 'caps', max: 40, ph: 'e.g. STAFF NURSE' }) +
-      field('rphone', 'Phone', '', { type: 'tel', fmt: 'phone', mode: 'tel' }) +
-      '<label class="lb" for="rpw">Password (at least 6) <span class="req">*</span></label><input class="in" id="rpw" type="password" autocomplete="new-password">' +
-      '<button type="button" class="btn pri block" data-act="do-register">Send to the admin</button>' +
-      '<p class="center small"><button type="button" class="lnk" data-act="go" data-v="login">Back to sign in</button></p></div>';
-  }
+
 
   /* ---------- Home ---------- */
   var TILES = {
@@ -2262,12 +2434,12 @@ window.ATC_DEMO = (function () {
     reports: ['Reports', 'Daily, monthly and annual census'],
     day: ['Day register', 'Edit, delete, close the day'],
     line: ['Line list', 'RTA, Burns, Snake bite, Dog bite with details'],
-    paper: ['Down-time entry', 'Enter the paper forms'],
+    paper: ['Down-time forms', 'Blank forms; enter them back here'],
     admin: ['Admin', 'Users, settings, recycle bin, log'],
     account: ['Account', 'Password, this device']
   };
   function tileKeys() {
-    var all = ['tet', 'arv', 'av', 'reports'].concat(can('INCHARGE') ? ['day', 'line', 'paper'] : []).concat(can('ADMIN') ? ['admin'] : []).concat(['account']);
+    var all = (can('STAFF') ? ['tet', 'arv', 'av'] : []).concat(['reports']).concat(can('INCHARGE') ? ['day', 'line'] : []).concat(can('STAFF') ? ['paper'] : []).concat(can('ADMIN') ? ['admin'] : []).concat(['account']);
     var hide = jget('atc_hide_' + S.me.id, []);
     return { all: all, show: all.filter(function (k) { return hide.indexOf(k) < 0; }) };
   }
@@ -2281,9 +2453,10 @@ window.ATC_DEMO = (function () {
     var T = tileKeys();
     var line = { tet: hm.tetPending ? hm.tetPending + ' of today\u2019s patients have no tetanus yet' : null,
       arv: hm.arvWaiting || hm.arvDue || hm.arvOver ? [hm.arvWaiting ? hm.arvWaiting + ' waiting for dose 1' : '', hm.arvDue ? hm.arvDue + ' due today' : '', hm.arvOver ? hm.arvOver + ' overdue' : ''].filter(String).join(' \u00b7 ') : null,
-      av: hm.avPending ? hm.avPending + ' waiting' : null };
-    var blink = { arv: hm.arvWaiting > 0, av: hm.avPending > 0 }, count = { tet: hm.tetPending, arv: hm.arvWaiting, av: hm.avPending };
-    out += '<div class="stiles tbig"><button type="button" class="stile" data-act="go" data-v="triage" data-tile="triage"><span class="sti">' + SV(IC.reg, 30) + '</span><b>Register a patient</b><span>Name, age, gender, diagnosis, Save</span></button>' +
+      av: hm.avPending ? hm.avPending + ' waiting' : null, admin: S.pending ? S.pending + ' account request' + (S.pending === 1 ? '' : 's') + ' waiting' : null };
+    var blink = { arv: hm.arvWaiting > 0, av: hm.avPending > 0 }, count = { tet: hm.tetPending, arv: hm.arvWaiting, av: hm.avPending, admin: S.pending };
+    if (!can('STAFF')) out += '<div class="card"><p class="small" style="margin:0">Your account can see the reports. For patient entry, ask the admin to tick <b>Patient entry</b> for you.</p></div>';
+    out += '<div class="stiles tbig">' + (can('STAFF') ? '<button type="button" class="stile" data-act="go" data-v="triage" data-tile="triage"><span class="sti">' + SV(IC.reg, 30) + '</span><b>Register a patient</b><span>Name, age, gender, diagnosis, Save</span></button>' : '') +
       T.show.map(function (k) {
         return '<button type="button" class="stile' + (blink[k] ? ' blink' : '') + '" data-act="go" data-v="' + k + '" data-tile="' + k + '"><span class="sti">' + SV(IC[VIEWS[k][1]], 30) + '</span><b>' + h(TILES[k][0]) +
           (count[k] ? ' <span class="tcount">' + count[k] + '</span>' : '') + '</b><span>' + h(line[k] || TILES[k][1]) + '</span></button>';
@@ -2641,67 +2814,131 @@ window.ATC_DEMO = (function () {
       }).join('') + '</tbody></table>';
   }
 
-  /* ---------- Admin ---------- */
+  /* ---------- Admin: a tile for each section (PEOPLE / THE CENSUS / RECORDS AND SAFETY), each opens alone with Back, as in the CEC ---------- */
+  var SETG = {
+    board: ['Number board', ['NEXT_MR']], day: ['Census day and shifts', ['DAY_START', 'HANDOVER_MIN', 'SHIFTS']],
+    arvs: ['ARV and RIG', ['ARV_SCHEDULE', 'ARV_SCHEDULE_BEFORE', 'ARV_ROUTE', 'ARV_WINDOW_DAYS', 'ARV_STOPPED_DAYS']],
+    lists: ['Tetanus and waiting lists', ['TETANUS_FOR', 'WAIT_DAYS']], ages: ['Age groups', ['AGE_GROUPS']], link: ['Phone app link', ['APP_LINK']]
+  };
+  function admList() {
+    var A = S.adm || {}, st = (A.settings && A.settings.set) || {}, n = S.pending || 0;
+    return [
+      ['PEOPLE', 'req', 'Account requests', n ? n + ' waiting' : 'None waiting', 'reg', n],
+      ['PEOPLE', 'users', 'Users', 'Rights, extend 3 months, new password', 'acct'],
+      ['THE CENSUS', 'board', 'Number board', st.NEXT_MR ? 'Next MR No. ' + st.NEXT_MR : 'The next MR No.', 'day'],
+      ['THE CENSUS', 'day', 'Census day and shifts', st.DAY_START ? 'Starts ' + st.DAY_START + '; shifts' : 'Start time, handover, shifts', 'census'],
+      ['THE CENSUS', 'arvs', 'ARV and RIG', st.ARV_SCHEDULE ? 'Days ' + st.ARV_SCHEDULE.replace(/,/g, ', ') + ' · ' + (st.ARV_ROUTE || '') : 'Schedule, route, warnings', 'arv'],
+      ['THE CENSUS', 'lists', 'Tetanus and waiting lists', 'Which diagnoses; how long', 'tet'],
+      ['THE CENSUS', 'ages', 'Age groups', st.AGE_GROUPS || 'For the reports', 'census'],
+      ['THE CENSUS', 'link', 'Phone app link', st.APP_LINK ? 'Set' : 'For the website icon', 'home'],
+      ['RECORDS AND SAFETY', 'log', 'Activity log', 'Who did what, when', 'lists'],
+      ['RECORDS AND SAFETY', 'bin', 'Recycle bin', 'Deleted entries; restore', 'admin']];
+  }
   function vAdmin() {
-    var tab = S.atab || 'users', A = S.adm || {}, out = '<div class="card">' + seg('atab', [['users', 'Users'], ['settings', 'Settings'], ['bin', 'Recycle bin'], ['log', 'Activity log']], tab, 'atabs', 'atab') + '</div>';
-    if (!A[tab]) { if (!S.admBusy) { S.admBusy = true; setTimeout(function () { admLoad(tab); }, 0); } return out + waitBox(); }
-    if (tab === 'users') {
-      var us = A.users.slice().sort(function (a, b) { return (a.status === 'PENDING' ? 0 : 1) - (b.status === 'PENDING' ? 0 : 1); });
-      out += '<div class="card"><div class="plist">' + us.map(function (u) {
-        return '<div class="pli"><button type="button" class="plb" data-act="adm-user" data-v="' + h(u.id) + '"><b>' + h(u.name) + '</b> <span>' + h(u.id + ' \u00b7 ' + (ROLE_L[u.role] || u.role)) + '</span><span class="muted small">' + h((u.desig ? u.desig + ' \u00b7 ' : '') + (u.last ? 'last sign-in ' + u.last : 'requested ' + u.requested)) + '</span></button>' +
-          '<span class="pill ' + (u.status === 'ACTIVE' ? 'open' : u.status === 'PENDING' ? 'pend' : 'closed') + '">' + h(u.status) + '</span></div>';
-      }).join('') + '</div></div>';
+    var A = S.adm = S.adm || {}, sec = S.admSec;
+    if (!A.settings || !A.users) { if (!S.admBusy) setTimeout(function () { if (!S.admBusy && S.view === 'admin') admLoad(); }, 0); return waitBox(); }
+    if (sec) {
+      var it = admList().filter(function (x) { return x[1] === sec; })[0];
+      if (!it) { S.admSec = null; return vAdmin(); }
+      return '<div class="narrow admone"><div class="admback"><button type="button" class="btn sm" data-act="adm-back">&lsaquo; Admin</button><h3>' + h(it[2]) + '</h3></div>' + admSecHtml(sec) + '</div>';
     }
-    if (tab === 'settings') {
-      out += '<div class="card"><div class="plist">' + Object.keys(A.settings.info).map(function (k) {
-        return '<div class="pli"><button type="button" class="plb" data-act="adm-set" data-v="' + k + '"><b>' + h(A.settings.info[k][0]) + '</b><span class="muted small">' + h(A.settings.set[k] || '(empty)') + '</span></button></div>';
-      }).join('') + '</div></div>';
-    }
-    if (tab === 'bin') {
-      out += '<div class="card">' + (A.bin.length ? '<div class="plist">' + A.bin.map(function (x) {
-        return '<div class="pli"><div class="plb"><b>' + h(x.id) + '</b> <span>' + h(x.what) + '</span><span class="muted small">' + h(x.day + ' \u00b7 deleted by ' + x.by + ' ' + x.at + ' \u00b7 ' + x.reason) + '</span></div><button type="button" class="btn sm" data-act="adm-restore" data-tab="' + x.tab + '" data-v="' + h(x.id) + '">Restore</button></div>';
-      }).join('') + '</div>' : '<p class="muted center">The recycle bin is empty.</p>') + '</div>';
-    }
-    if (tab === 'log') {
-      out += '<div class="card"><div class="logl">' + A.log.map(function (x) { return '<div><span class="muted">' + h(x.t) + '</span> <b>' + h(x.id) + '</b> ' + h(x.a) + ' ' + h(x.rec) + ' <span class="muted">' + h(x.d) + '</span></div>'; }).join('') + '</div></div>';
-    }
-    return out;
+    var groups = [], last = null;
+    admList().forEach(function (x) { if (!last || last.g !== x[0]) { last = { g: x[0], l: [] }; groups.push(last); } last.l.push(x); });
+    return '<div class="admtiles"><div class="admtop"><div class="admver small">Version: ATC V' + VER + '</div></div>' + groups.map(function (g) {
+      return '<div class="admg">' + h(g.g) + '</div><div class="admgrid">' + g.l.map(function (x) {
+        return '<button type="button" class="admt" data-act="adm-sec" data-v="' + x[1] + '"><span class="admi" aria-hidden="true">' + SV(IC[x[4]], 20) + '</span>' +
+          '<span class="admtx"><b>' + h(x[2]) + '</b><span>' + h(x[3]) + '</span></span>' + (x[5] ? '<span class="admc">' + x[5] + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    }).join('') + '</div>';
   }
-  function admLoad(tab) {
-    var A = S.adm = S.adm || {};
-    var a = { users: 'users', settings: 'settings', bin: 'bin', log: 'log' }[tab];
-    return call(a, {}).then(function (r) { S.admBusy = false; A[tab] = tab === 'users' ? r.users : tab === 'settings' ? r : tab === 'bin' ? r.items : r.log; if (S.view === 'admin') render(); }, function (e) { S.admBusy = false; toast(e.message); });
+  function admLoad() {
+    var A = S.adm = S.adm || {}; S.admBusy = true;
+    return Promise.all([call('users', {}), call('settings', {})]).then(function (r) {
+      S.admBusy = false; A.users = r[0].users; A.settings = r[1]; S.pending = A.users.filter(function (u) { return u.status === 'PENDING'; }).length;
+      if (S.view === 'admin') { chrome(); render(); }
+    }, function (e) { S.admBusy = false; toast(e.message); });
   }
-  function admUser(id) {
+  function admSecHtml(k) {
+    var A = S.adm;
+    if (SETG[k]) return '<section class="card"><div class="plist">' + SETG[k][1].map(function (key) {
+      return '<div class="pli"><button type="button" class="plb" data-act="adm-set" data-v="' + key + '"><b>' + h(A.settings.info[key][0]) + '</b><span class="muted small">' + h(A.settings.set[key] || '(not set)') + '</span></button></div>';
+    }).join('') + '</div></section>';
+    if (k === 'req') {
+      var pend = A.users.filter(function (u) { return u.status === 'PENDING'; });
+      return '<section class="card"><div class="ct">Account requests (' + pend.length + ')</div>' + (pend.length ? '<p class="muted small" style="margin:0 0 6px">Tick the rights, then Approve. The account is valid for 3 months.</p>' + pend.map(function (u) {
+        var doc = u.prof === 'DOCTOR';
+        return '<div class="urow"><div><b>' + h(u.name) + '</b> &middot; ' + h(u.profL) + '<div class="muted small">Login ID ' + h(u.id) + ' &middot; requested ' + h(u.requested) + '</div></div>' +
+          '<div class="rights"><label><input type="checkbox" id="en_' + h(u.id) + '" checked> Patient entry</label><label><input type="checkbox" id="ed_' + h(u.id) + '"' + (doc ? ' checked' : '') + '> Editing</label></div>' +
+          '<div class="sbtns"><button type="button" class="btn sm dan" data-act="u-reject" data-id="' + h(u.id) + '">Reject</button><button type="button" class="btn sm pri" data-act="u-approve" data-id="' + h(u.id) + '">Approve</button></div></div>';
+      }).join('') : '<p class="muted small" style="margin:0">No requests waiting.</p>') + '</section>';
+    }
+    if (k === 'users') {
+      var others = A.users.filter(function (u) { return u.status !== 'PENDING' && u.status !== 'REJECTED' && u.status !== 'REMOVED'; }).sort(function (a, b) { return (b.ended ? 1 : 0) - (a.ended ? 1 : 0); });
+      var ended = others.filter(function (u) { return u.ended; }).length;
+      return '<section class="card"><div class="ct">Users (' + others.length + ')</div><p class="muted small" style="margin:0 0 6px">Each account is valid for 3 months from approval. ' +
+        'Extend 3 months, make a person a permanent member, or remove the ID (for example after a transfer). Removing an ID never removes anything the person entered.' +
+        (ended ? ' <b style="color:var(--red)">' + ended + ' account' + (ended === 1 ? ' has' : 's have') + ' ended.</b>' : '') + '</p>' + others.map(function (u) {
+        var valid = u.status !== 'ACTIVE' ? '' : u.permanent ? '<span class="pill perm">Permanent member</span>' : u.ended ? '<span class="pill ended">Ended ' + h(u.validUntil) + '</span>' : '<span class="pill none">Valid until ' + h(u.validUntil) + '</span>';
+        var me = u.id === S.me.id;
+        return '<div class="urow"><div><b>' + h(u.name) + '</b> &middot; ' + h(u.profL) + (u.status !== 'ACTIVE' ? ' <span class="pill none">' + (u.status === 'BLOCKED' ? 'disabled' : h(u.status.toLowerCase())) + '</span>' : '') +
+          '<div class="muted small">Login ID ' + h(u.id) + ' &middot; ' + h(u.rights) + '</div>' + (valid ? '<div style="margin-top:4px">' + valid + '</div>' : '') + '</div>' +
+          '<button type="button" class="btn sm" data-act="u-edit" data-id="' + h(u.id) + '">Change</button>' +
+          '<div class="sbtns">' + (u.status === 'ACTIVE' ? (u.permanent ? '' : '<button type="button" class="btn sm" data-act="u-extend" data-id="' + h(u.id) + '">Extend 3 months</button>') +
+            '<button type="button" class="btn sm" data-act="u-perm" data-v="' + (u.permanent ? 'no' : 'yes') + '" data-id="' + h(u.id) + '">' + (u.permanent ? 'Not permanent' : 'Make permanent') + '</button>' : '') +
+            (me ? '' : '<button type="button" class="btn sm dan" data-act="u-del" data-id="' + h(u.id) + '">Remove ID</button>') + '</div></div>';
+      }).join('') + '</section>';
+    }
+    if (k === 'log') {
+      if (!A.log) return waitBox();
+      return '<section class="card"><div class="ct">Activity log</div><p class="muted small" style="margin:0 0 8px">Who did what, and when, newest first.</p><div class="logl">' + A.log.map(function (x) {
+        return '<div><span class="muted">' + h(x.t) + '</span> <b>' + h(x.id) + '</b> ' + h(x.a) + ' ' + h(x.rec) + ' <span class="muted">' + h(x.d) + '</span></div>'; }).join('') + '</div></section>';
+    }
+    if (k === 'bin') {
+      if (!A.bin) return waitBox();
+      return '<section class="card"><div class="ct">Recycle bin</div>' + (A.bin.length ? '<div class="plist">' + A.bin.map(function (x) {
+        return '<div class="pli"><div class="plb"><b>' + h(x.id) + '</b> <span>' + h(x.what) + '</span><span class="muted small">' + h(x.day + ' · deleted by ' + x.by + ' ' + x.at + ' · ' + x.reason) + '</span></div><button type="button" class="btn sm" data-act="adm-restore" data-tab="' + x.tab + '" data-v="' + h(x.id) + '">Restore</button></div>';
+      }).join('') + '</div>' : '<p class="muted small" style="margin:0">The recycle bin is empty.</p>') + '</section>';
+    }
+    return '';
+  }
+  function setUser(d, msg) {
+    return call('userSet', d, { tick: true }).then(function (r) { closeLayers(); S.adm.users = r.users; S.pending = r.users.filter(function (u) { return u.status === 'PENDING'; }).length; chrome(); render(); toast(msg); }, function (e) { toast(e.message); });
+  }
+  function editUser(id) {
     var u = S.adm.users.filter(function (x) { return x.id === id; })[0]; if (!u) return;
-    S.au = { role: u.role, status: u.status === 'PENDING' ? 'ACTIVE' : u.status };
-    var body = '<p class="small muted">' + h(u.id + (u.desig ? ' \u00b7 ' + u.desig : '') + (u.phone ? ' \u00b7 ' + u.phone : '')) + '</p><label class="lb">Role</label>' + seg('role', [['STAFF', 'Staff'], ['INCHARGE', 'In-charge'], ['ADMIN', 'Admin']], S.au.role, '', 'useg') +
-      '<label class="lb">Status</label>' + seg('status', [['ACTIVE', u.status === 'PENDING' ? 'Approve' : 'Active'], ['BLOCKED', 'Blocked']], S.au.status, '', 'useg');
-    popup(u.name, body, [{ label: 'Reset password', keep: function () { admSave(id, true); } }, { label: 'Back', value: null }, { label: 'Save', cls: 'pri', keep: function () { admSave(id, false); } }]);
-  }
-  function admSave(id, reset) {
-    var d = reset ? { id: id, resetPw: true } : { id: id, role: S.au.role, status: S.au.status };
-    call('userSet', d, { tick: true }).then(function (r) {
-      closeLayers(); S.adm.users = r.users; render();
-      if (r.temp) popup('New password', '<p>Give this password to the user: <b class="bigpw">' + h(r.temp) + '</b></p><p class="small muted">They can change it in Account.</p>', [{ label: 'OK', cls: 'pri', value: true }]);
-      else toast('Saved');
-    }, function (e) { toast(e.message); });
+    var main = u.id === S.me.id;
+    var body = '<p class="muted small">' + h(u.name) + ' &middot; login ID ' + h(u.id) + '</p>' +
+      '<label class="lb" for="uProf">Profession</label><select class="in" id="uProf">' + PROFS.map(function (r) { return '<option value="' + r[0] + '"' + (u.prof === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select>' +
+      '<div class="rights" style="margin-top:10px"><label><input type="checkbox" id="uEnter"' + (RANK[u.role] >= 1 ? ' checked' : '') + '> Patient entry</label>' +
+      '<label><input type="checkbox" id="uEdit"' + (RANK[u.role] >= 2 ? ' checked' : '') + '> Editing</label>' +
+      '<label><input type="checkbox" id="uAdmin"' + (u.role === 'ADMIN' ? ' checked' : '') + '> Admin</label></div>' +
+      (main ? '' : '<label class="lb" for="uStatus">Account</label><select class="in" id="uStatus"><option value="ACTIVE"' + (u.status === 'ACTIVE' ? ' selected' : '') + '>Active</option>' +
+        '<option value="BLOCKED"' + (u.status !== 'ACTIVE' ? ' selected' : '') + '>Disabled (cannot sign in)</option></select>') +
+      '<label class="lb" for="uPw">Set a new password <span class="muted">(leave blank to keep; 8+ characters, letters and numbers)</span></label><input class="in" id="uPw" type="text" autocomplete="off">' +
+      '<p class="muted small" style="margin:8px 0 0">A new password, or disabling the account, signs this person out on all phones and computers.</p>';
+    popup('Change user', body, [{ label: 'Cancel', value: null }, { label: 'Save', cls: 'pri', keep: function () {
+      var g = function (x) { var e = $(x); return e ? (e.type === 'checkbox' ? e.checked : e.value) : null; };
+      var d = { id: u.id, prof: g('uProf'), enter: g('uEnter'), edit: g('uEdit'), admin: g('uAdmin') };
+      if (g('uStatus') != null) d.status = g('uStatus');
+      if (g('uPw')) { if (pwProblem(g('uPw'))) return toast(pwProblem(g('uPw'))); d.password = g('uPw'); }
+      setUser(d, 'User updated');
+    } }]);
   }
   function admSet(k) {
     var A = S.adm.settings;
     popup(A.info[k][0], '<p class="small muted">' + h(A.info[k][1]) + '. Default: ' + h(A.defaults[k] || '(empty)') + '.</p>' + field('setv', 'Value', A.set[k], {}),
       [{ label: 'Back', value: null }, { label: 'Save', cls: 'pri', keep: function (vals) {
-        call('settingSet', { key: k, value: vals.setv }, { tick: true }).then(function (r) { closeLayers(); A.set = r.set; render(); toast('Saved'); bootQuiet(); }, function (e) { toast(e.message); });
+        call('settingSet', { key: k, value: vals.setv }, { tick: true }).then(function (r) { closeLayers(); A.set = r.set; if (k === 'NEXT_MR' && S.home) S.home.nextMr = r.set.NEXT_MR; render(); toast('Saved'); bootQuiet(); }, function (e) { toast(e.message); });
       } }]);
   }
-  function bootQuiet() { call('boot', {}, { bg: true }).then(function (r) { signedIn(r); chrome(); }, function () { }); }
+  function bootQuiet() { call('boot', {}, { bg: true }).then(function (r) { signedIn(r); if (r.pending != null) S.pending = r.pending; chrome(); }, function () { }); }
 
   /* ---------- Account ---------- */
   function vAccount() {
     var q = qGet();
-    return '<div class="card"><div class="ct">Account</div><p><b>' + h(S.me.name) + '</b><br><span class="muted">' + h(S.me.id + ' \u00b7 ' + (ROLE_L[S.me.role] || S.me.role) + (S.me.desig ? ' \u00b7 ' + S.me.desig : '')) + '</span></p></div>' +
+    return '<div class="card"><div class="ct">My account</div><div class="kv" style="margin:0"><b>' + h(S.me.name) + '</b> &middot; ' + h(S.me.profL || '') + '<div class="muted small">Login ID: ' + h(S.me.id) + ' &middot; Rights: ' + h(S.me.rights || '') + '</div></div></div>' +
       '<div class="card"><div class="ct">Change password</div><label class="lb" for="pold">Present password</label><input class="in" id="pold" type="password" autocomplete="current-password">' +
-      '<label class="lb" for="pnew">New password (at least 6)</label><input class="in" id="pnew" type="password" autocomplete="new-password"><button type="button" class="btn pri block" data-act="pw-save">Change password</button></div>' +
+      '<label class="lb" for="pnew">New password <span class="muted">(at least 8 characters, letters and numbers)</span></label><input class="in" id="pnew" type="password" autocomplete="new-password"><button type="button" class="btn pri block" data-act="pw-save">Change password</button></div>' +
       '<div class="card"><div class="ct">This device</div>' + field('devn', 'Device name (shown in the Sheet)', store('atc_dev') || '', { fmt: 'caps', ph: 'e.g. KIOSK-1', max: 30 }) +
       '<button type="button" class="btn block" data-act="dev-save">Save the device name</button>' +
       '<p class="small">' + (q.length ? '<b>' + q.length + ' waiting on this phone.</b> ' + q.filter(function (x) { return x.err; }).map(function (x) { return h(x.d.name + ': ' + x.err); }).join('; ') : 'Nothing waiting.') + '</p>' +
@@ -2730,16 +2967,48 @@ window.ATC_DEMO = (function () {
     'do-login': function () {
       var id = $('lid').value.trim(), pw = $('lpw').value;
       if (id.toLowerCase() === 'demo') return startDemo();
-      if (!id || !pw) return toast('Type your login ID and password');
-      call('login', { id: id, pw: pw }).then(function (r) { store('atc_lastid', id); signedIn(r); go('home'); flush(); }, function (e) { toast(e.message); });
+      if (!id || !pw) return toast('Enter your login ID and password');
+      call('login', { id: id, pw: pw }).then(function (r) { store('atc_lastid', id); signedIn(r); S.pending = r.pending || 0; go('home'); toast('Welcome, ' + S.me.name); flush(); }, function (e) { toast(e.message); });
     },
+    'auth-forgot': function () {
+      popup('Forgot password?', '<p>Ask the admin to set a new password for you: <b>Admin &rsaquo; Users &rsaquo; Change</b>. Then sign in with it and change it in <b>Account</b>.</p>', [{ label: 'OK', cls: 'pri', value: true }]);
+    },
+    'r-role': function (el) { readReg(); S.reg.prof = el.getAttribute('data-v'); segOn(el); },
+    'pw-show': function (el) {
+      var on = !!el.checked; store('atc_showpw', on ? '1' : null);
+      Array.prototype.forEach.call(document.querySelectorAll('input[data-pw]'), function (x) { x.type = on ? 'text' : 'password'; });
+      Array.prototype.forEach.call(document.querySelectorAll('input[data-act=pw-show]'), function (x) { x.checked = on; });
+    },
+    'nav-rail': function () { store('atc_lnav_c', store('atc_lnav_c') === '1' ? null : '1'); chrome(); },
+    'adm-sec': function (el) {
+      var k = S.admSec = el.getAttribute('data-v'), A = S.adm;
+      if (k === 'log' || k === 'bin') { A[k] = null; call(k, {}).then(function (r) { A[k] = k === 'log' ? r.log : r.items; if (S.view === 'admin' && S.admSec === k) render(); }, function (e) { toast(e.message); }); }
+      render(); window.scrollTo(0, 0);
+    },
+    'adm-back': function () { S.admSec = null; render(); window.scrollTo(0, 0); },
+    'u-approve': function (el) { var id = el.getAttribute('data-id'), en = $('en_' + id), ed = $('ed_' + id); setUser({ id: id, approve: true, enter: !!(en && en.checked), edit: !!(ed && ed.checked) }, 'Approved'); },
+    'u-reject': function (el) {
+      var id = el.getAttribute('data-id');
+      ask('Reject this request?', '<p>' + h(id) + ' cannot sign in. They can send a new request.</p>', [{ label: 'Back', value: null }, { label: 'Reject', cls: 'danf', value: true }]).then(function (ok) { if (ok) setUser({ id: id, reject: true }, 'Rejected'); });
+    },
+    'u-extend': function (el) { setUser({ id: el.getAttribute('data-id'), extend: true }, 'Extended by 3 months'); },
+    'u-perm': function (el) { var yes = el.getAttribute('data-v') === 'yes'; setUser({ id: el.getAttribute('data-id'), permanent: yes }, yes ? 'Permanent member' : 'Valid for 3 months'); },
+    'u-del': function (el) {
+      var id = el.getAttribute('data-id');
+      ask('Remove this ID?', '<p>' + h(id) + ' can no longer sign in. Nothing the person entered is removed.</p>', [{ label: 'Back', value: null }, { label: 'Remove ID', cls: 'danf', value: true }]).then(function (ok) { if (ok) setUser({ id: id, remove: true }, 'ID removed'); });
+    },
+    'u-edit': function (el) { editUser(el.getAttribute('data-id')); },
     'do-register': function () {
-      var v = function (id) { return $(id).value; };
-      if (!v('rid').trim() || !v('rname').trim()) return toast('Login ID and name needed');
-      if (v('rpw').length < 6) return toast('Password: at least 6 characters');
-      call('register', { id: v('rid'), name: v('rname'), desig: v('rdesig'), phone: v('rphone'), pw: v('rpw') }, { tick: true }).then(function (r) {
-        store('atc_lastid', v('rid').trim().toLowerCase());
-        popup(r.first ? 'You are the admin' : 'Sent to the admin', '<p>' + (r.first ? 'Sign in now with your new ID.' : 'You can sign in once the admin approves your ID.') + '</p>', [{ label: 'OK', cls: 'pri', value: true }]).then(function () { go('login'); });
+      var r = readReg(), pw = $('rpw').value, pw2 = $('rpw2').value;
+      if (!r.name) return toast('Enter your full name');
+      if (!r.prof) return toast('Choose your profession');
+      if (!/^[A-Za-z0-9._-]{3,40}$/.test(r.id)) return toast('Login ID: 3 to 40 letters or numbers, no spaces');
+      if (pwProblem(pw)) return toast(pwProblem(pw));
+      if (pw !== pw2) return toast('The two passwords do not match');
+      call('register', { id: r.id, name: r.name, prof: r.prof, pw: pw }, { tick: true }).then(function (x) {
+        store('atc_lastid', r.id.toLowerCase()); S.reg = null; go('login');
+        popup(x.first ? 'You are the admin' : 'Request sent', x.first ? '<p>No one had an ID yet, so yours is the admin. Sign in now.</p>' :
+          '<p>Your account request has been sent. The admin will approve it and set your rights. You can sign in after approval.</p>', [{ label: 'OK', cls: 'pri', value: true }]);
       }, function (e) { toast(e.message); });
     },
     'sign-out': function () {
@@ -2822,16 +3091,15 @@ window.ATC_DEMO = (function () {
       call('lineList', { from: dmy(L.from), to: dmy(L.to), diag: L.dx }).then(function (r) { S.liner = r.rows; render(); }, function (e) { toast(e.message); });
     },
     'line-print': function () { ATC_REPORT.printHtml('<h2>' + (S.demo ? 'DEMO (practice patients) \u00b7 ' : '') + 'ATC line list: ' + h(dmy(S.lineq.from) + ' to ' + dmy(S.lineq.to)) + '</h2>' + lineTable(S.liner), true); },
-    atab: function (el) { S.atab = el.getAttribute('data-v'); if (S.adm) S.adm[S.atab] = null; render(); },
-    'adm-user': function (el) { admUser(el.getAttribute('data-v')); },
     'adm-set': function (el) { admSet(el.getAttribute('data-v')); },
     'adm-restore': function (el) { call('restore', { tab: el.getAttribute('data-tab'), id: el.getAttribute('data-v') }, { tick: true }).then(function (r) { S.adm.bin = r.items; render(); toast('Restored'); }, function (e) { toast(e.message); }); },
     'pw-save': function () {
-      var o = $('pold').value, n = $('pnew').value; if (n.length < 6) return toast('New password: at least 6 characters');
+      var o = $('pold').value, n = $('pnew').value; if (!o) return toast('Enter your present password'); if (pwProblem(n)) return toast(pwProblem(n));
       call('changePw', { old: o, pw: n }, { tick: true }).then(function (r) { S.tok = r.token; store('atc_tok', S.tok); render(); toast('Password changed'); }, function (e) { toast(e.message); });
     },
     'dev-save': function () { var v = $('devn').value.trim().toUpperCase(); store('atc_dev', v || null); toast('Saved'); }
   };
+  function readReg() { var r = S.reg = S.reg || {}, v = function (x) { var e = $(x); return e ? e.value.trim() : ''; }; if ($('rname')) { r.name = v('rname'); r.id = v('rid'); } return r; }
   function readRepq() { var q = S.repq, a = $('rdate'), b = $('rmonth'), c = $('ryear'); if (a) q.d = a.value; if (b) q.m = b.value; if (c) q.y = c.value; }
   function readLineq() { var a = $('lfrom'), b = $('lto'); if (a) S.lineq.from = a.value; if (b) S.lineq.to = b.value; }
   function segOn(el) {
@@ -2843,7 +3111,7 @@ window.ATC_DEMO = (function () {
     var el = ev.target.closest && ev.target.closest('[data-act]');
     if (!el || el.disabled) return;
     var f = ACTS[el.getAttribute('data-act')];
-    if (f) { ev.preventDefault(); f(el, ev); }
+    if (f) { if (!(el.tagName === 'INPUT' && el.type === 'checkbox')) ev.preventDefault(); f(el, ev); }
   });
 
   /* ---------- typing: CAPITALS, digits, CNIC and phone shapes; Enter moves on, Enter on the last box saves ---------- */
@@ -2879,7 +3147,7 @@ window.ATC_DEMO = (function () {
 
   /* ---------- start ---------- */
   function start() {
-    document.body.classList.add('pnav', 'lnav');
+    S.lnW = lnavWide();
     $('menuBtn').addEventListener('click', function () { menu(!S.menuOpen); });
     $('navShade').addEventListener('click', function () { menu(false); });
     try { history.replaceState({ v: 'home' }, ''); } catch (e) { }
@@ -2888,7 +3156,7 @@ window.ATC_DEMO = (function () {
     var hm = jget('atc_home', null); if (hm) S.home = hm;
     if (!S.tok || !S.me) { S.me = null; S.view = 'login'; render(); return; }
     S.view = 'home'; render(); newsCheck();
-    call('boot', {}, { bg: true }).then(function (r) { signedIn(r); if (S.view === 'home') render(); else chrome(); flush(); }, function (e) { if (!e.net && S.me) toast(e.message); });
+    call('boot', {}, { bg: true }).then(function (r) { signedIn(r); if (r.pending != null) S.pending = r.pending; if (S.view === 'home') render(); else chrome(); flush(); }, function (e) { if (!e.net && S.me) toast(e.message); });
   }
   if (!gs() && 'serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
